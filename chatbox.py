@@ -1,3 +1,5 @@
+riwayat_chat =[]
+
 print("Halo! Ketik 'keluar' buat berhenti")
 while True:
   tanya = str(input("kamu : "))
@@ -9,5 +11,8 @@ while True:
     break
   else:
     print("Aku belum ngerti")
+  riwayat_chat.append({ "role" : "user", "content" : tanya})
 
+for chat in riwayat_chat:
+    print(chat["role"] , ":" ,chat["content"])
 
