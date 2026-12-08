@@ -1,9 +1,14 @@
 riwayat_chat =[]
-
+def hitung_pesan(pesan,role_dicari):
+  jumlah = 0
+  for chat in pesan:
+   if chat["role"] == role_dicari:
+        jumlah += 1
+  return jumlah
 
 print("Halo! Ketik 'keluar' buat berhenti")
 while True:
-  tanya = str(input("kamu : "))
+  tanya = str(input("kamu : ")).lower()
   if tanya == "halo":
     balasan = "halo juga"
     
@@ -22,4 +27,4 @@ while True:
 for chat in riwayat_chat:
     print(chat["role"] , ":" ,chat["content"])
     
-
+print("jumlah pesan : " , (hitung_pesan(riwayat_chat,"user")))
